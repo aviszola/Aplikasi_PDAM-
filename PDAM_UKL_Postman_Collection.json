@@ -1,0 +1,592 @@
+{
+  "info": {
+    "_postman_id": "d1e9c4b2-2869-461d-b8cb-a8bc44f3856a",
+    "name": "PDAM",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "31319845"
+  },
+  "item": [
+    {
+      "name": "APP OWNERS",
+      "item": [
+        {
+          "name": "REGISTER",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\":\"bidin@gmail.com\",\n    \"password\":\"12345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/app-owners",
+              "host": ["{{BASE-URL}}"],
+              "path": ["app-owners"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "AUTHENTICATION",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"email\":\"bidin@gmail.com\",\n    \"password\":\"12345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/app-owners/auth",
+              "host": ["{{BASE-URL}}"],
+              "path": ["app-owners", "auth"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ADMIN",
+      "item": [
+        {
+          "name": "REGISTER",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\":\"adminjoss\",\n    \"password\":\"12345678\",\n    \"name\": \"bidin jos\",\n    \"phone\":\"081335810890\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/admins",
+              "host": ["{{BASE-URL}}"],
+              "path": ["admins"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ALL",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjgyNzk3MTQsImV4cCI6MTc2ODM2NjExNH0.8OILjqvISvLpU5PObofABxgv7PQWVz0ZeuJJcsyy-Tc", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/admins?page=1&quantity=10",
+              "host": ["{{BASE-URL}}"],
+              "path": ["admins"],
+              "query": [{"key": "page", "value": "1"}, {"key": "quantity", "value": "10"}, {"key": "search", "value": "admin", "disabled": true}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW BY ID",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjgyNzk3MTQsImV4cCI6MTc2ODM2NjExNH0.8OILjqvISvLpU5PObofABxgv7PQWVz0ZeuJJcsyy-Tc", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/admins/125",
+              "host": ["{{BASE-URL}}"],
+              "path": ["admins", "125"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ME",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3Njk0OTQ1MjEsImV4cCI6MTc2OTU4MDkyMX0.Uzq2z9d6o9ZezZs5Tetae79H5fqRAfWS7TmFAwy36Nw", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/admins/me",
+              "host": ["{{BASE-URL}}"],
+              "path": ["admins", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "PATCH",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"password\":\"admin-1\",\n    \"name\": \"Admin 1\",\n    \"phone\":\"081335810890\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/admins/1",
+              "host": ["{{BASE-URL}}"],
+              "path": ["admins", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DROP",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "DELETE",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/admins/1",
+              "host": ["{{BASE-URL}}"],
+              "path": ["admins", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CUSTOMER",
+      "item": [
+        {
+          "name": "REGISTER",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"username\": \"cust_coba_2\",\n    \"password\": \"12345678\",\n    \"customer_number\": \"34545898012332\",\n    \"address\":\"Malang\",\n    \"service_id\": 163,\n    \"name\": \"Customer 2\",\n    \"phone\": \"081335810890\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/customers",
+              "host": ["{{BASE-URL}}"],
+              "path": ["customers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ALL",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzYyMjY0NTUsImV4cCI6MTc3NjMxMjg1NX0.jJfoJbZpbkmlEBCL01pwh6D1QF2kZYN5nfgZH9YA10Y", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/customers?page=1&quantity=10&search=",
+              "host": ["{{BASE-URL}}"],
+              "path": ["customers"],
+              "query": [{"key": "page", "value": "1"}, {"key": "quantity", "value": "10"}, {"key": "search", "value": ""}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW BY ID",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/customers/1",
+              "host": ["{{BASE-URL}}"],
+              "path": ["customers", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ME",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/customers/me",
+              "host": ["{{BASE-URL}}"],
+              "path": ["customers", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "PATCH",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\":\"Customer 1\"\n}"
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/customers/1",
+              "host": ["{{BASE-URL}}"],
+              "path": ["customers", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DROP",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "DELETE",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/customers/3",
+              "host": ["{{BASE-URL}}"],
+              "path": ["customers", "3"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "SERVICES",
+      "item": [
+        {
+          "name": "CREATE",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NjkxNTExMDYsImV4cCI6MTc2OTIzNzUwNn0.zLZhPA4fm7WZKqGwMy1FVsV0gng5KKWoTESXRVd7CqI", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "APP-KEY", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"name\": \"Layanan Tetap\",\n    \"min_usage\": 40,\n    \"max_usage\": 100,\n    \"price\": 10000\n}"
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/services",
+              "host": ["{{BASE-URL}}"],
+              "path": ["services"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "PATCH",
+            "header": [{"key": "APP-KEY", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"price\": 2000\n}"
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/services/2",
+              "host": ["{{BASE-URL}}"],
+              "path": ["services", "2"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DROP",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzIwMDE1NTUsImV4cCI6MTc3MjA4Nzk1NX0.-rR330TpY7PCaDJsHqm87_2bdoJiBrhTSqqf_3lC5tc", "type": "string"}]},
+            "method": "DELETE",
+            "header": [{"key": "APP-KEY", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/services/174",
+              "host": ["{{BASE-URL}}"],
+              "path": ["services", "174"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ALL",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzUxMDQ4MzgsImV4cCI6MTc3NTE5MTIzOH0.dXIBdBB1DamCVDZY-6atc_1Xti_w7XcSTphXZ6btuVg", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/services?page=1&quantity=10&search=",
+              "host": ["{{BASE-URL}}"],
+              "path": ["services"],
+              "query": [{"key": "page", "value": "1"}, {"key": "quantity", "value": "10"}, {"key": "search", "value": ""}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW BY ID",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9zZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/services/4",
+              "host": ["{{BASE-URL}}"],
+              "path": ["services", "4"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "BILL",
+      "item": [
+        {
+          "name": "CREATE",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzYzMTI4NjQsImV4cCI6MTc3NjM5OTI2NH0.IAfF_dG8R5k2bex-I8FNOQymt3WbztQdJo9k5pTQooU", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"customer_id\": 179,\n    \"month\": 1,\n    \"year\": 2027,\n    \"measurement_number\": \"30041\",\n    \"usage_value\": 20\n}"
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/bills",
+              "host": ["{{BASE-URL}}"],
+              "path": ["bills"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ALL BY ADMIN",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzYyMjY0NTUsImV4cCI6MTc3NjMxMjg1NX0jJfoJbZpbkmlEBCL01pwh6D1QF2kZYN5nfgZH9YA10Y", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/bills?page=1&quantity=10&search=",
+              "host": ["{{BASE-URL}}"],
+              "path": ["bills"],
+              "query": [{"key": "page", "value": "1"}, {"key": "quantity", "value": "10"}, {"key": "search", "value": ""}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW DETAIL BY ADMIN",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzI0MTIxMTYsImV4cCI6MTc3MjQ5ODUxNn0UinDzBeiR9m7mRTfL6qAM3LFKuHy-DjmYOVn1LDFWWA", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/bills/1",
+              "host": ["{{BASE-URL}}"],
+              "path": ["bills", "1"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ALL BY CUSTOMER",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTc5LCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3NzY5MTg1MzYsImV4cCI6MTc3NzAwNDkzNn0RFDTtiZBP0KJqwPbtvt0ux5KwyCejvdER1dsfCQKiGQ", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/bills/me?page=1&quantity=10&search=",
+              "host": ["{{BASE-URL}}"],
+              "path": ["bills", "me"],
+              "query": [{"key": "page", "value": "1"}, {"key": "quantity", "value": "10"}, {"key": "search", "value": ""}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW DETAIL BY CUSTOMER",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkNVU1RPTUVSIiwiaWF0IjoxNzM4ODI5OTkxLCJleHAiOjE3Mzg5MTYzOTF9uwnDRYk2NPsJcklhmQ0XqI3sZXnc5u4Lyh3nQhE9sU8", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/bills/me/3",
+              "host": ["{{BASE-URL}}"],
+              "path": ["bills", "me", "3"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6Mywicm9sZSI6IkFETUlOIiwiaWF0IjoxNzM4ODA1MzAwLCJleHAiOjE3Mzg4OTE3MDB9.4bGkArrdZZ1DlIhOOyRsQ_HyUJYSanBTDZwo0Xfdm8I", "type": "string"}]},
+            "method": "PATCH",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"usage_value\": 25\n}"
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/bills/3",
+              "host": ["{{BASE-URL}}"],
+              "path": ["bills", "3"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DROP",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzMxMjc1MzksImV4cCI6MTc3MzIxMzkzOX0y8X8qkelpMySAunkPvPWFxUrXN_e6Z8-utoicBEY_Y", "type": "string"}]},
+            "method": "DELETE",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/bills/68",
+              "host": ["{{BASE-URL}}"],
+              "path": ["bills", "68"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PAYMENTS",
+      "item": [
+        {
+          "name": "CREATE",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTc5LCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3NzYzMTMwMjEsImV4cCI6MTc3NjM5OTQyMX0FtkSvVK6z5AyPFDTRz4QHmCMJywrhoU8FDzYmoJmJqQ", "type": "string"}]},
+            "method": "POST",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {"key": "bill_id", "value": "619", "type": "text"},
+                {"key": "file", "type": "file", "src": "/C:/Users/tbosu/Downloads/WhatsApp Image 2025-11-27 at 11.59.07.jpg"}
+              ]
+            },
+            "url": {
+              "raw": "{{BASE-URL}}/payments",
+              "host": ["{{BASE-URL}}"],
+              "path": ["payments"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ALL BY ADMIN",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzMyNzQwODMsImV4cCI6MTc3MzM2MDQ4M30PKxYxG89OftTB_G7QqOFs3oaiaZJKmLlrDkSykCN-Ng", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/payments?page=1&quantity=100&search",
+              "host": ["{{BASE-URL}}"],
+              "path": ["payments"],
+              "query": [{"key": "page", "value": "1"}, {"key": "quantity", "value": "100"}, {"key": "search", "value": null}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW DETAIL BY ADMIN",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzMyNzQwODMsImV4cCI6MTc3MzM2MDQ4M30PKxYxG89OftTB_G7QqOFs3oaiaZJKmLlrDkSykCN-Ng", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/payments/3",
+              "host": ["{{BASE-URL}}"],
+              "path": ["payments", "3"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PAYMENT PROOF IMAGE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE-URL}}/payment-proof/1738838475307-WhatsApp Image 2025-02-04 at 12.59.42.jpeg",
+              "host": ["{{BASE-URL}}"],
+              "path": ["payment-proof", "1738838475307-WhatsApp Image 2025-02-04 at 12.59.42.jpeg"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW ALL BY CUSTOMER",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTc5LCJyb2xlIjoiQ1VTVE9NRVIiLCJpYXQiOjE3NzMxODg4OTEsImV4cCI6MTc3MzI3NTI5MX0DxcQXqnekaOpqmm2y8alTo_alM2hZrGKQBr96huQek", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/payments/me?page=1&quantity=100&search",
+              "host": ["{{BASE-URL}}"],
+              "path": ["payments", "me"],
+              "query": [{"key": "page", "value": "1"}, {"key": "quantity", "value": "100"}, {"key": "search", "value": null}]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "SHOW DETAIL BY CUSTOMER",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwicm9sZSI6IkNVU1RPTUVSIiwiaWF0IjoxNzM4OTE3Mjc2LCJleHAiOjE3MzkwMDM2NzZ9zvPUlArJ-Rvxj49e5hjxe0bZUm0c-SIBhvHqRqEWUjo", "type": "string"}]},
+            "method": "GET",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/payments/me/3",
+              "host": ["{{BASE-URL}}"],
+              "path": ["payments", "me", "3"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "VERIFY BY ADMIN",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzYzMTM1NzcsImV4cCI6MTc3NjM5OTk3N30IbyIV6cPQZiHKDALFs3YCMyMfy_bfOruMfK3KTNNOOs", "type": "string"}]},
+            "method": "PATCH",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/payments/221",
+              "host": ["{{BASE-URL}}"],
+              "path": ["payments", "221"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DROP/REJECT BY ADMIN",
+          "request": {
+            "auth": {"type": "bearer", "bearer": [{"key": "token", "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTI1LCJyb2xlIjoiQURNSU4iLCJpYXQiOjE3NzQ5NTAxNjEsImV4cCI6MTc3NTAzNjU2MX0y1E-IIvt9jcBbEHT5byvCnDV8wkEuOu6wk_t5BjplpU", "type": "string"}]},
+            "method": "DELETE",
+            "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+            "url": {
+              "raw": "{{BASE-URL}}/payments/32",
+              "host": ["{{BASE-URL}}"],
+              "path": ["payments", "32"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "AUTHENTICATION",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "app-key", "value": "{{APP-KEY}}", "type": "text"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"username\":\"cust_coba\",\n    \"password\":\"12345678\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE-URL}}/auth",
+          "host": ["{{BASE-URL}}"],
+          "path": ["auth"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
